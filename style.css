@@ -450,130 +450,276 @@ nav {
 .btn--accent:hover { color: #fff; }
 
 /* ============================================================
-   ABOUT
+   A PROPOS
    ============================================================ */
-.about { background: var(--bg-alt); }
+.container, .about-wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    /* On reprend exactement le padding de ta section Hero */
+    padding-left: clamp(1.5rem, 5vw, 3rem);
+    padding-right: clamp(1.5rem, 5vw, 3rem);
+    width: 100%;
+}
 
-.about-grid {
+/* ============================================================
+   SECTION À PROPOS
+   ============================================================ */
+
+.about { 
+    background: var(--bg-alt); 
+    padding: clamp(4rem, 8vw, 8rem) 0;
+}
+
+/* Conteneur principal (Marges identiques à la Hero) */
+.about-wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 clamp(1.5rem, 5vw, 3rem);
+    width: 100%;
+}
+
+/* Titre de la section */
+.about .section-title { 
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    color: var(--ink);
+}
+
+/* Grille principale : Photo à gauche (1/3), Texte à droite (2/3) */
+.about-content-grid {
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: clamp(3rem, 6vw, 6rem);
-    align-items: start;
+    align-items: center; /* Centre verticalement l'image et le paragraphe */
 }
 
-@media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; } }
+/* --- COLONNE GAUCHE : Photo avec Zoom --- */
+.about-left {
+    display: flex;
+    justify-content: center;
+}
 
-.about-left .section-title { margin-top: 0.5rem; }
+.about-image {
+    width: 100%;
+    /* Taille adaptative : min 250px, idéal 25% de l'écran, max 450px */
+    max-width: clamp(250px, 25vw, 450px); 
+    aspect-ratio: 1 / 1; /* Format portrait carré */
+    overflow: hidden;
+    border-radius: 15%;
+}
 
-.about-right { padding-top: 0.25rem; }
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    
+    /* ZOOM & CADRAGE */
+    transform: scale(1.5); /* Zoom à 150% */
+    object-position: center -15%; /* Ajuste la hauteur du visage */
+}
+
+/* --- COLONNE DROITE : Texte --- */
+.about-right {
+    display: flex;
+    flex-direction: column;
+}
 
 .about-text {
-    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    margin: 0;
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
     color: var(--ink-light);
-    line-height: 1.8;
-    margin-bottom: 1.25rem;
+    line-height: 1.7;
 }
 
-.about-text strong { color: var(--ink); font-weight: 500; }
+/* Mise en noir des mots importants */
+.about-text strong { 
+    color: var(--ink); 
+    font-weight: 600; 
+}
+
+/* --- BAS DE GRILLE : Statistiques --- */
+.about-stats-container {
+    grid-column: 1 / -1; /* S'étend sur les deux colonnes */
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--ink-faint);
+}
 
 .about-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 3rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--ink-faint);
+    gap: 2rem;
 }
 
-@media (max-width: 500px) { .about-stats { grid-template-columns: 1fr 1fr; } }
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
 
 .stat-num {
     font-family: var(--font-display);
     font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    color: var(--blue);
+    font-weight: 800;
+    color: var(--blue); /* Ou ta couleur accent */
     line-height: 1;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.5rem;
 }
 
-.stat-label { font-size: 0.78rem; color: var(--ink-light); letter-spacing: 0.05em; }
+.stat-label { 
+    font-size: 0.8rem; 
+    color: var(--ink-light); 
+    text-transform: uppercase;
+    letter-spacing: 0.05em; 
+}
+
+/* --- RESPONSIVE --- */
+
+/* Tablette et Mobile */
+@media (max-width: 900px) {
+    .about-content-grid { 
+        grid-template-columns: 1fr; /* On passe sur une seule colonne */
+        gap: 3rem;
+        align-items: start;
+    }
+
+    .about-image {
+        max-width: 300px; /* Réduit la taille sur petit écran */
+    }
+
+    .about-stats {
+        grid-template-columns: repeat(2, 1fr); /* 2 colonnes pour les stats */
+    }
+}
+
+/* Mobile étroit */
+@media (max-width: 500px) {
+    .about-stats {
+        grid-template-columns: 1fr; /* Stats les unes sous les autres */
+        gap: 2rem;
+    }
+}
 
 /* ============================================================
-   COMPÉTENCES
+   COMPÉTENCES (Version Large & Barres Visibles)
    ============================================================ */
+
+#skills {
+    padding: clamp(4rem, 8vw, 8rem) 0;
+    background: var(--bg);
+}
+
+#skills .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 clamp(1.5rem, 5vw, 3rem);
+}
+
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 2px; /* Effet grille minimaliste avec juste les bordures */
-    border: 1px solid var(--ink-faint);
+    /* On garde tes cartes larges */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem; 
 }
 
 .skill-card {
-    padding: 2.5rem 2rem;
+    padding: clamp(2.5rem, 4vw, 3.5rem) clamp(2rem, 3vw, 2.5rem);
     border: 1px solid var(--ink-faint);
     background: var(--bg);
-    transition: background 0.3s var(--ease);
+    transition: all 0.4s var(--ease);
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
+.skill-card:hover { 
+    background: var(--bg-alt); 
+    border-color: var(--blue);
+    transform: translateY(-5px);
+}
+
+/* Bordure colorée au hover */
 .skill-card::after {
     content: '';
     position: absolute;
     top: 0; left: 0;
-    width: 2px; height: 0;
+    width: 3px; height: 0;
     background: var(--blue);
     transition: height 0.4s var(--ease);
 }
-
-.skill-card:hover { background: var(--bg-alt); }
 .skill-card:hover::after { height: 100%; }
 
-.skill-card-label { margin-bottom: 1.5rem; }
+.skill-card-label { 
+    margin-bottom: 2rem; 
+    font-size: 0.9rem;
+    color: var(--ink-light);
+}
 
 .skill-card-title {
     font-family: var(--font-display);
-    font-size: 1.3rem;
+    font-size: clamp(1.4rem, 2vw, 1.7rem); 
     font-weight: 700;
-    margin-bottom: 1.5rem;
-    line-height: 1.2;
+    margin-bottom: 2.5rem;
+    line-height: 1.1;
+    color: var(--ink);
 }
 
-.skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+.skill-list { 
+    list-style: none; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 1.5rem; /* Plus d'espace entre les items */
+}
 
 .skill-item {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    gap: 0.6rem;
 }
 
 .skill-name {
-    font-size: 0.85rem;
+    font-size: 1rem;
     color: var(--ink-light);
     display: flex;
     justify-content: space-between;
+    align-items: center;
 }
 
-.skill-name span { color: var(--blue); font-weight: 500; }
+/* On utilise strong pour mettre le nom de la compétence en noir */
+.skill-name strong {
+    color: var(--ink);
+    font-weight: 600;
+}
 
-/* Barre de progression épurée */
+.skill-name span { 
+    color: var(--blue); 
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* --- LE RETOUR DES BARRES --- */
 .skill-bar {
-    height: 2px;
+    height: 4px; /* Un peu plus épais pour l'impact */
     background: var(--ink-faint);
-    border-radius: 0;
+    border-radius: 2px;
     overflow: hidden;
+    width: 100%;
 }
 
 .skill-fill {
     height: 100%;
     background: var(--blue);
-    width: var(--w, 0%);
+    width: var(--w, 0%); 
     transform-origin: left;
-    transform: scaleX(0);
-    transition: transform 1s var(--ease);
+    animation: fillBar 1.5s var(--ease) forwards;
 }
 
-.skill-fill.animated { transform: scaleX(1); }
+@keyframes fillBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
 
 /* ============================================================
    PROJETS

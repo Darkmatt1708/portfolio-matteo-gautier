@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ============================================================
-    // JOURNEY — Navigation & Scroll Spy (Précision accrue)
+    // JOURNEY — Navigation & Scroll Spy
     // ============================================================
     const journeyBtns = document.querySelectorAll('.journey-nav-item');
     const journeyEntries = document.querySelectorAll('.journey-entry');
@@ -36,7 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetElement = document.getElementById(targetId);
 
             if (targetElement) {
-                // Offset de 180px pour laisser de l'air au-dessus du titre
                 const offset = 180;
                 const bodyRect = document.body.getBoundingClientRect().top;
                 const elementRect = targetElement.getBoundingClientRect().top;
@@ -51,7 +50,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Intersection Observer pour le menu Journey
     const journeyObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -98,12 +96,11 @@ document.addEventListener('DOMContentLoaded', () => {
     skillFills.forEach(fill => skillObserver.observe(fill));
 
     // ============================================================
-    // SMOOTH SCROLL — Ancres globales (Nav principale)
+    // SMOOTH SCROLL — Ancres globales
     // ============================================================
     document.querySelectorAll('a[href^="#"]').forEach(link => {
         link.addEventListener('click', e => {
             const href = link.getAttribute('href');
-            // On ne traite pas les ancres Journey ici car elles ont leur propre logique
             if (href === "#" || link.classList.contains('journey-nav-item')) return;
 
             const target = document.querySelector(href);
@@ -114,28 +111,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // ============================================================
+    // EMAILJS — Formulaire de contact
+    // ============================================================
+    emailjs.init("3qRT6R7npz503R5TC");
+
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const btn = this.querySelector('.form-btn');
+            btn.innerText = "Envoi en cours...";
+
+            emailjs.sendForm('service_ohm9z4k', 'template_0wpwc9o', this)
+                .then(function () {
+                    alert('Message envoyé avec succès !');
+                    btn.innerText = "Envoyer le message";
+                    contactForm.reset();
+                }, function (error) {
+                    alert("Erreur lors de l'envoi, réessaie plus tard.");
+                    btn.innerText = "Envoyer le message";
+                    console.log('FAILED...', error);
+                });
+        });
+    }
+
 });
-
-(function () {
-        // Remplace par ta clé publique trouvée dans Account > API Keys
-        emailjs.init("3qRT6R7npz503R5TC");
-    })();
-
-    document.getElementById('contactForm').addEventListener('submit', function (event) {
-        event.preventDefault();
-
-        const btn = this.querySelector('.form-btn');
-        btn.innerText = "Envoi en cours...";
-
-        // sendForm récupère automatiquement TOUS les champs via leurs attributs 'name'
-        emailjs.sendForm('service_ohm9z4k', 'template_0wpwc9o', this)
-            .then(function () {
-                alert('C\'est envoyé Mattéo !');
-                btn.innerText = "Envoyer le message";
-                document.getElementById('contactForm').reset();
-            }, function (error) {
-                alert("Erreur lors de l'envoi...");
-                btn.innerText = "Envoyer le message";
-                console.log('FAILED...', error);
-            });
-    });

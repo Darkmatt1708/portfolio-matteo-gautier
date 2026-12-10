@@ -1,0 +1,180 @@
+/* ============================================================
+   TYPOGRAPHIE & BASES
+   ============================================================ */
+:root {
+    --blue: #0d1a3a;
+    --red: #ff4d4d;
+    --bg-light: #f4f0e6;
+    --white: #ffffff;
+    --font-title: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+}
+
+body { 
+    font-family: var(--font-body);
+    background-color: var(--bg-light); 
+    color: var(--blue); 
+    line-height: 1.6;
+    margin: 0;
+}
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+h1 {
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: clamp(4rem, 15vw, 10rem); 
+    line-height: 0.85;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    margin: 0;
+    color: var(--white);
+}
+
+h2.section-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 2rem;
+}
+
+h3 {
+    font-family: var(--font-title);
+    font-size: 1.4rem; 
+    font-weight: 700;
+    margin: 0;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.project-nav { background: var(--blue); padding: 1.5rem 0; }
+.back-link { 
+    color: var(--white); 
+    text-decoration: none; 
+    font-family: var(--font-body); 
+    font-weight: 500; 
+    display: flex; 
+    align-items: center; 
+    gap: 0.8rem;
+}
+.back-link:hover { color: var(--red); }
+.back-link svg { width: 18px; }
+
+/* ============================================================
+   HERO & CONTENT
+   ============================================================ */
+.hero-project { background: var(--blue); padding: clamp(5rem, 10vw, 8rem) 0; color: var(--white); text-align: center; }
+.project-tags { display: flex; justify-content: center; gap: 0.8rem; margin-top: 3.5rem; }
+.tag { border: 1px solid rgba(255,255,255,0.2); padding: 0.6rem 1.4rem; border-radius: 50px; font-family: var(--font-title); font-size: 0.7rem; font-weight: 700; color: var(--red); text-transform: uppercase; }
+
+.project-content { padding: 8rem 0; }
+.details-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 5rem; }
+@media (max-width: 850px) { .details-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+.details-text p { font-size: 1.2rem; color: rgba(13, 26, 58, 0.85); margin-bottom: 1.5rem; }
+.centered { text-align: center; }
+
+.obj-list { list-style: none; padding: 0; }
+.obj-list li { margin-bottom: 1.2rem; font-weight: 500; display: flex; gap: 1.2rem; font-size: 1.15rem; }
+.obj-list .num { color: var(--red); font-weight: 800; font-family: var(--font-title); }
+
+/* ============================================================
+   TECH STACK & HOVER
+   ============================================================ */
+.tech-stack { padding: 8rem 0; background: #ece8dd; }
+.tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; }
+
+.tech-card { 
+    background: var(--white); 
+    padding: 3rem 1rem; 
+    text-align: center; 
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid transparent;
+}
+
+.tech-card img { height: 50px; margin-bottom: 1.5rem; }
+.tech-card span { display: block; font-family: var(--font-title); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; }
+
+.tech-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(13, 26, 58, 0.1);
+    border-color: rgba(13, 26, 58, 0.05);
+}
+
+/* ============================================================
+   CONSULTATION (GRILLE ET BOUTONS)
+   ============================================================ */
+.consult-section { padding: 8rem 0; }
+.consult-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 2rem; 
+}
+
+.consult-mini-card {
+    background: var(--blue);
+    padding: 2.5rem;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.consult-header { display: flex; align-items: center; gap: 1.2rem; }
+.consult-header .icon { width: 28px; color: var(--red); flex-shrink: 0; transition: transform 0.3s ease; }
+
+.consult-mini-card:hover {
+    background: #162a5a;
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.consult-mini-card:hover .icon {
+    transform: rotate(-5deg) scale(1.1);
+}
+
+.consult-btn {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--font-title);
+    font-weight: 700;
+    text-align: center;
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.consult-btn:hover {
+    background: var(--white);
+    color: var(--red);
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+    background-color: var(--blue);
+    color: var(--white);
+    padding: 3rem 0;
+    text-align: center;
+}
+.footer-content p {
+    font-size: 0.9rem;
+    opacity: 0.6;
+    margin: 0;
+}

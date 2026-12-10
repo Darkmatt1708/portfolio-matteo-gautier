@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gautier Mattéo — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Syne = géométrique moderne sans serif | DM Sans = corps neutre et propre -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+        rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===================== NAV ===================== -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#home" class="nav-logo">M<span>.</span>G</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#journey">Parcours</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="nav-burger" id="burger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="hero">
+        <div class="hero-wrap">
+            <div class="hero-content">
+                <div class="hero-main-layout">
+                    <div class="hero-text-side">
+                        <h1 class="hero-title big-title">
+                            <span>Mattéo</span>
+                            <span class="offset-name">Gautier</span>
+                        </h1>
+                        <p class="hero-subtitle">Designer UX/UI & Stratégie Digitale</p>
+                    </div>
+                </div>
+
+                <div class="hero-bottom">
+                    <p class="hero-desc">
+                        Issu du BUT MMI de Laval et actuellement étudiant en Master Information et communication à Clermont-Ferrand, je recherche un stage de
+                        10 semaines en communication.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn--accent"><span>Voir mes projets</span></a>
+                        <a href="#contact" class="btn"><span>Me contacter</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-decorations">
+                <div class="decor-item ball-normal">
+                    <svg class="tennis-ball" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                        <circle cx="50" cy="50" r="45" stroke-width="1.5" />
+                        <path d="M15 30 Q50 50 15 70 M85 30 Q50 50 85 70" stroke-width="1.5" />
+                    </svg>
+                </div>
+
+                <div class="decor-item ball-motion">
+                    <div class="speed-lines">
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <svg class="tennis-ball" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                        <circle cx="50" cy="50" r="45" stroke-width="1.5" />
+                        <path d="M15 30 Q50 50 15 70 M85 30 Q50 50 85 70" stroke-width="1.5" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-wrap">
+
+            <h2 class="section-title">À propos</h2>
+
+            <div class="about-content-grid">
+                <div class="about-left">
+                    <div class="about-image">
+                        <img src="./images/matteo-gautier.webp" alt="Photo de Mattéo Gautier">
+                    </div>
+                </div>
+
+                <div class="about-right">
+                    <p class="about-text">
+                        Passionné par le sport et la géographie, je suis actuellement en <strong>Master Information et Communication</strong> à l'UFR Langues, Cultures et Communication de Clermont-Ferrand depuis la rentrée 2026. Ce parcours s'inscrit dans la continuité de mon <strong>BUT MMI</strong> à Laval, où je me suis spécialisé en Stratégie de communication et Design d'expérience.
+<br><br>
+Cette double compétence en communication et création numérique me permet aujourd'hui de piloter des projets éditoriaux et digitaux de bout en bout, de l'analyse stratégique à la production de contenus multimédias.
+<br><br>
+Dans le cadre de mon Master, je suis à la recherche d'un <strong>stage de 10 semaines</strong>. À moyen terme, mon objectif est d'évoluer au sein d'un acteur du secteur sportif ou e-sportif pour y déployer des stratégies de communication engageantes et fédérer des communautés passionnées.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== COMPÉTENCES ===================== -->
+    <section id="skills">
+        <div class="wrap">
+            <div style="margin-bottom:clamp(2rem,5vw,4rem)">
+                <h2 class="section-title reveal" style="margin-top:0.5rem">Compétences</h2>
+            </div>
+            <div class="skills-grid">
+                <!-- Communication -->
+                <div class="skill-card reveal">
+                    <div class="label skill-card-label">01</div>
+                    <h3 class="skill-card-title">Communication Digitale</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <div class="skill-name">Stratégie de communication <span>85%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="--w:85%"></div>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">Réseaux sociaux <span>90%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="--w:90%"></div>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">SEO <span>90%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="--w:90%"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Dev -->
+                <div class="skill-card reveal">
+                    <div class="label skill-card-label">02</div>
+                    <h3 class="skill-card-title">Développement Web</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <div class="skill-name">HTML / CSS / JS <span>75%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="--w:75%"></div>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">Hébergement <span>70%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="--w:70%"></div>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">CMS <span>95%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="--w:95%"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Design -->
+                <div class="skill-card reveal">
+                    <div class="label skill-card-label">03</div>
+                    <h3 class="skill-card-title">Création & Design UX/UI</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <div class="skill-name">Création graphique <span>90%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="--w:90%"></div>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">Montage vidéo <span>80%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="--w:80%"></div>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">Wireframing / Maquettage <span>80%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="--w:80%"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Vidéo -->
+                <div class="skill-card reveal">
+                    <div class="label skill-card-label">04</div>
+                    <h3 class="skill-card-title">Mes outils</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <div class="skill-name">Affinity / Canva <span>85%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="--w:85%"></div>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">VS Code <span>80%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="--w:80%"></div>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">DaVinci Resolve <span>75%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="--w:75%"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="wrap">
+            <div class="projects-header">
+                <h2 class="section-title reveal">Projets</h2>
+            </div>
+
+            <div class="projects-list">
+
+                <div class="project-row reveal" onclick="window.location.href='chad.html'">
+                    <div class="project-thumb">
+                        <img src="./images/chad.webp" alt="Projet CHAD">
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="tag tag--accent">Identité Visuelle</span>
+                            <span class="tag">Vidéo</span>
+                            <span class="tag">Print</span>
+                        </div>
+                        <h3 class="project-title">CHAD — Classe à Horaires Aménagés Danse</h3>
+                        <p class="project-desc">Écosystème de communication complet : charte graphique, flyers,
+                            templates réseaux et vidéo promotionnelle pour valoriser la section danse du Conservatoire
+                            de Laval.</p>
+                        <a href="chad.html" class="project-link">Voir le projet
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-row reveal" onclick="window.location.href='bch.html'">
+                    <div class="project-thumb">
+                        <img src="./images/bch.webp" alt="Site Bureau Concept Habitat">
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="tag tag--accent">Webdesign</span>
+                            <span class="tag">WordPress</span>
+                            <span class="tag">SEO</span>
+                        </div>
+                        <h3 class="project-title">Bureau Concept Habitat</h3>
+                        <p class="project-desc">Refonte du site Internet d'un expert thermique. Optimisation complète de
+                            l'expérience utilisateur et stratégie de référencement naturel.</p>
+                        <a href="bch.html" class="project-link">Voir le projet
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-row reveal" onclick="window.location.href='entrammes.html'">
+                    <div class="project-thumb">
+                        <img src="./images/entrammes-logo.webp" alt="Refonte Mairie d'Entrammes">
+                    </div>
+                    <div class="project-info">
+                        <div>
+                            <div class="project-status">Projet en cours • Alternance</div>
+
+                            <div class="project-tags">
+                                <span class="tag tag--accent">Identité Visuelle</span>
+                                <span class="tag">Gestion de projet</span>
+                                <span class="tag">Web</span>
+                            </div>
+                            <h3 class="project-title">Mairie d'Entrammes</h3>
+                        </div>
+                        <p class="project-desc">
+                            Pilotage de la transition digitale de la commune : refonte de l'identité visuelle et
+                            déploiement du nouveau site web en collaboration avec un prestataire externe.
+                        </p>
+                        <a href="entrammes.html" class="project-link">Voir l'avancement
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PARCOURS ===================== -->
+    <section id="journey">
+        <div class="wrap">
+            <div class="journey-header">
+                <h2 class="section-title reveal">Parcours</h2>
+            </div>
+            <div class="journey-grid">
+                <nav class="journey-nav">
+                    <button class="journey-nav-item active" data-target="e1">Master Info-Com</button>
+                    <button class="journey-nav-item" data-target="e2">BUT MMI</button>
+                    <button class="journey-nav-item nav-sub" data-target="e3">Alternance (MMI3)</button>
+                    <button class="journey-nav-item nav-sub" data-target="e4">Stage (MMI2)</button>
+                    <button class="journey-nav-item" data-target="e5">Baccalauréat Général</button>
+                </nav>
+                <div class="journey-entries">
+                    <div class="journey-entry" id="e1">
+                        <div class="journey-year">2026 — Présent</div>
+                        <h3 class="journey-title">Master Information et Communication</h3>
+                        <div class="journey-org">UFR Langues, Cultures et Communication • Clermont-Ferrand</div>
+                        <p class="journey-text">Approfondissement en communication des organisations, stratégie
+                            éditoriale et production de contenus multimédias, avec une approche orientée gestion de
+                            projet.</p>
+                    </div>
+
+                    <div class="journey-entry" id="e2">
+                        <div class="journey-year">2023 — 2026</div>
+                        <h3 class="journey-title">BUT Métiers du Multimédia et de l'Internet</h3>
+                        <div class="journey-org">IUT de Laval • Université du Mans</div>
+                        <p class="journey-text">Choix du parcours Stratégie de communication et Design d'expérience.
+                            Formation pluridisciplinaire mêlant stratégie de communication, développement web et
+                            création numérique.</p>
+                    </div>
+
+                    <div class="journey-entry sub-entry" id="e3">
+                        <div class="journey-year">2025 — 2026 • Alternance (MMI3)</div>
+                        <h3 class="journey-title">Chargé de communication</h3>
+                        <div class="journey-org">Mairie d'Entrammes</div>
+                        <p class="journey-text">Pilotage de la refonte du site Internet, gestion et animation des
+                            réseaux sociaux,
+                            et création de l'ensemble des visuels print et web de la commune.</p>
+                    </div>
+
+                    <div class="journey-entry sub-entry" id="e4">
+                        <div class="journey-year">2025 • Stage (MMI2)</div>
+                        <h3 class="journey-title">Assistant communication</h3>
+                        <div class="journey-org">Bureau Concept Habitat • Le Mans</div>
+                        <p class="journey-text">Refonte complète du site Internet de l'entreprise et création de visuels
+                            prints et pour les réseaux sociaux.</p>
+                    </div>
+
+                    <div class="journey-entry" id="e5">
+                        <div class="journey-year">2020 - 2023</div>
+                        <h3 class="journey-title">Baccalauréat Général</h3>
+                        <div class="journey-org">Lycée Raoul Vadepied</div>
+                        <p class="journey-text">Spécialités Mathématiques et Physique-Chimie, option Mathématiques
+                            Expertes.
+                            Un socle scientifique qui a développé mon esprit d'analyse et ma logique de résolution de
+                            problèmes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="contact">
+        <div class="wrap">
+            <div class="contact-grid">
+                <div class="contact-text">
+                    <h2 class="section-title">Contact</h2>
+                    <p class="contact-intro">
+                        Une opportunité d'alternance ou de Master, un projet ou juste envie d'échanger ?
+                        Je suis disponible et réactif.
+                    </p>
+
+                    <div class="contact-links">
+                        <a href="mailto:matteo.gautier.pro@gmail.com" class="contact-link-item">
+                            <div class="contact-link-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </div>
+                            <div class="contact-link-content">
+                                <span class="contact-link-label">Email</span>
+                                <span class="contact-link-value">matteo.gautier.pro@gmail.com</span>
+                            </div>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/matteogautier/" target="_blank" class="contact-link-item">
+                            <div class="contact-link-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M19 0H5C2.239 0 0 2.239 0 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5V5c0-2.761-2.238-5-5-5zM8 19H5V8h3v11zM6.5 6.732c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zM20 19h-3v-5.604c0-3.368-4-3.113-4 0V19h-3V8h3v1.765c1.396-2.586 7-2.777 7 2.476V19z" />
+                                </svg>
+                            </div>
+                            <div class="contact-link-content">
+                                <span class="contact-link-label">LinkedIn</span>
+                                <span class="contact-link-value">Mon profil professionnel</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form-card">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstname">Prénom</label>
+                                <input type="text" id="firstname" name="firstname" placeholder="Votre prénom" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="name">Nom</label>
+                                <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Sujet</label>
+                            <input type="text" id="subject" name="subject" placeholder="L'objet de votre message"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Bonjour..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="form-btn">
+                            Envoyer le message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer>
+        <div class="footer-inner">
+            <span class="footer-copy">© 2026 Gautier Mattéo - Portfolio</span>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
